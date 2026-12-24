@@ -15,6 +15,18 @@ static bool FileExists(const char *szFile)
 	return GetFileAttributesA(szFile) != INVALID_FILE_ATTRIBUTES;
 }
 
+// Missing text leaves the setting as it is. Text that doesn't fit is an error.
+template<size_t N> static void CopyText(char (&szDest)[N], const char *szText, const char *szName, std::string &error)
+{
+	if(!szText)
+		return;
+
+	if(strlen(szText) >= N)
+		error += std::string("'") + szName + "' is too long.\n";
+	else
+		strcpy(szDest, szText);
+}
+
 // Legacy XML config
 static bool LoadXmlSettings(const char *szFile, std::string &error)
 {
@@ -27,7 +39,13 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 	TiXmlElement* rakSAMPElement = xmlSettings.FirstChildElement("RakOMPClient");
 	if(!rakSAMPElement)
 		rakSAMPElement = xmlSettings.FirstChildElement("RakSAMPClient");
-	if(rakSAMPElement)
+	if(!rakSAMPElement)
+	{
+		error = std::string(szFile) + " has no <RakOMPClient> element.";
+		xmlSettings.Clear();
+		return false;
+	}
+	else
 	{
 		// get console
 		rakSAMPElement->QueryIntAttribute("console", (int *)&settings.iConsole);
@@ -60,7 +78,8 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 		rakSAMPElement->QueryIntAttribute("maxfps", (int *)&settings.iMaxFPS);
 
 		// get client version
-		strcpy(settings.szClientVersion, (char *)rakSAMPElement->Attribute("clientversion"));
+		strcpy(settings.szClientVersion, "0.3.7");
+		CopyText(settings.szClientVersion, rakSAMPElement->Attribute("clientversion"), "clientversion", error);
 
 		// get chat color
 		rakSAMPElement->QueryColorAttribute("chatcolor_rgb",
@@ -75,7 +94,7 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 			(unsigned char *)&settings.bCPAlertRed, (unsigned char *)&settings.bCPAlertGreen, (unsigned char *)&settings.bCPAlertBlue);
 
 		// get followplayer
-		strcpy(settings.szFollowingPlayerName, (char *)rakSAMPElement->Attribute("followplayer"));
+		CopyText(settings.szFollowingPlayerName, rakSAMPElement->Attribute("followplayer"), "followplayer", error);
 		rakSAMPElement->QueryIntAttribute("followplayerwithvehicleid", &settings.iFollowingWithVehicleID);
 		rakSAMPElement->QueryFloatAttribute("followXOffset", &settings.fFollowXOffset);
 		rakSAMPElement->QueryFloatAttribute("followYOffset", &settings.fFollowYOffset);
@@ -88,7 +107,7 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 			char *pszAddr = (char *)serverElement->GetText();
 			if(pszAddr)
 			{
-				int iPort;
+				int iPort = 7777;
 				char *pszAddrBak = pszAddr;
 
 				while(*pszAddrBak)
@@ -102,10 +121,10 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 					pszAddrBak++;
 				}
 
-				strcpy(settings.server.szAddr, pszAddr);
+				CopyText(settings.server.szAddr, pszAddr, "server address", error);
 				settings.server.iPort = iPort;
-				strcpy(settings.server.szNickname, (char *)serverElement->Attribute("nickname"));
-				strcpy(settings.server.szPassword, (char *)serverElement->Attribute("password"));
+				CopyText(settings.server.szNickname, serverElement->Attribute("nickname"), "nickname", error);
+				CopyText(settings.server.szPassword, serverElement->Attribute("password"), "password", error);
 			}
 		}
 
@@ -161,7 +180,7 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 				if(autorunElement)
 				{
 					settings.autoRunCMDs[i].iExists = 1;
-					strcpy(settings.autoRunCMDs[i].szCMD, autorunElement->GetText());
+					CopyText(settings.autoRunCMDs[i].szCMD, autorunElement->GetText(), "autorun", error);
 					autorunElement = autorunElement->NextSiblingElement("autorun");
 				}
 				else
@@ -177,8 +196,8 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 				if(findElement)
 				{
 					settings.findItems[i].iExists = 1;
-					strcpy(settings.findItems[i].szFind, findElement->Attribute("text"));
-					strcpy(settings.findItems[i].szSay, findElement->Attribute("say"));
+					CopyText(settings.findItems[i].szFind, findElement->Attribute("text"), "find text", error);
+					CopyText(settings.findItems[i].szSay, findElement->Attribute("say"), "find say", error);
 					findElement->QueryColorAttribute("bk_color",
 						(unsigned char *)&settings.findItems[i].bBkRed,
 						(unsigned char *)&settings.findItems[i].bBkGreen,
@@ -205,7 +224,7 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 				{
 					settings.TeleportLocations[i].bCreated = 1;
 
-					strcpy(settings.TeleportLocations[i].szName, (char *)teleportElement->Attribute("name"));
+					CopyText(settings.TeleportLocations[i].szName, teleportElement->Attribute("name"), "teleport name", error);
 					teleportElement->QueryVectorAttribute("position", (float *)&settings.TeleportLocations[i].fPosition);
 
 					teleportElement = teleportElement->NextSiblingElement("teleport");
@@ -217,7 +236,7 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 	}
 
 	xmlSettings.Clear();
-	return true;
+	return error.empty();
 }
 
 static bool LoadConfigFile(std::string &error)
