@@ -27,6 +27,27 @@ template<size_t N> static void CopyText(char (&szDest)[N], const char *szText, c
 		strcpy(szDest, szText);
 }
 
+// Turns the client version setting into the name and protocol number the real client sends.
+void SetClientVersion()
+{
+	static const struct { const char *szSetting, *szName; } Versions[] =
+	{
+		{ "0.3.7-R1", "0.3.7" },
+		{ "0.3.7-R3-1", "0.3.7-R3" },
+		{ "0.3.7-R5-1", "0.3.7-R5" },
+		{ "0.3.DL", "0.3.DL-R1" },
+	};
+
+	for(int i = 0; i < sizeof(Versions) / sizeof(Versions[0]); i++)
+	{
+		if(!_stricmp(settings.szClientVersion, Versions[i].szSetting))
+			strcpy(settings.szClientVersion, Versions[i].szName);
+	}
+
+	// Any other name is sent as it is.
+	settings.iNetVersion = !_strnicmp(settings.szClientVersion, "0.3.DL", 6) ? NETGAME_VERSION_DL : NETGAME_VERSION;
+}
+
 // Legacy XML config
 static bool LoadXmlSettings(const char *szFile, std::string &error)
 {
@@ -80,6 +101,7 @@ static bool LoadXmlSettings(const char *szFile, std::string &error)
 		// get client version
 		strcpy(settings.szClientVersion, "0.3.7");
 		CopyText(settings.szClientVersion, rakSAMPElement->Attribute("clientversion"), "clientversion", error);
+		SetClientVersion();
 
 		// get chat color
 		rakSAMPElement->QueryColorAttribute("chatcolor_rgb",

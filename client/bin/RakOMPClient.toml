@@ -13,6 +13,7 @@ console = false             # true = console window, false = GUI window
 select_classid = 0
 manual_spawn = true
 print_timestamps = false
+# 0.3.7-R1, 0.3.7-R2, 0.3.7-R3, 0.3.7-R4, 0.3.7-R5 or 0.3.DL (experimental)
 client_version = "0.3.7"
 
 [server]

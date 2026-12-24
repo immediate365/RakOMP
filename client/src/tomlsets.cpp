@@ -212,6 +212,7 @@ bool LoadTomlSettings(const char *szFile, std::string &error)
 	settings.iManualSpawn = r.Bool(root, "manual_spawn", true);
 	settings.iPrintTimestamps = r.Bool(root, "print_timestamps", false);
 	r.String(root, "client_version", "0.3.7", settings.szClientVersion);
+	SetClientVersion();
 
 	ReadServer(r, *r.Table(root, "server"));
 

@@ -67,7 +67,8 @@ struct stSettings
 	int iMinFPS;
 	int iMaxFPS;
 
-	char szClientVersion[20];
+	char szClientVersion[20];	// the name servers see
+	int iNetVersion;			// the protocol number
 
 	bool bSpam;
 	bool bFakeKill;
@@ -142,4 +143,5 @@ extern struct stSettings settings;
 extern const char *g_szConfigFile;
 
 int LoadSettings();
+void SetClientVersion();
 int ReloadSettings();

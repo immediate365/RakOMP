@@ -55,6 +55,10 @@ Special thanks to balika011, .silent, n3ptun0.
 
 --
 ### Client
+**Client versions:**
+Set `client_version` in `RakOMPClient.toml` to `0.3.7-R1`, `0.3.7-R2`, `0.3.7-R3`, `0.3.7-R4`, `0.3.7-R5` or `0.3.DL`.
+0.3.DL is experimental: custom skins are understood, but the server's custom models aren't downloaded.
+
 **Available runmodes in the client:**
 * 0 = RCON mode,
 * 1 = Bare mode (doesn't spawn),
