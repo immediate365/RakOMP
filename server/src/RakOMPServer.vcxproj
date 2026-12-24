@@ -12,9 +12,9 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
-    <ProjectName>RakSAMPServer</ProjectName>
+    <ProjectName>RakOMPServer</ProjectName>
     <ProjectGuid>{78A1D796-CEB3-4BDD-8C67-F1522AA2D490}</ProjectGuid>
-    <RootNamespace>RakSAMPServer</RootNamespace>
+    <RootNamespace>RakOMPServer</RootNamespace>
     <Keyword>ManagedCProj</Keyword>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -72,7 +72,7 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <OutputFile>../bin/RakSAMPServer.exe</OutputFile>
+      <OutputFile>../bin/RakOMPServer.exe</OutputFile>
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <AssemblyDebug />
       <ProgramDatabaseFile />
@@ -96,7 +96,7 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <OutputFile>../bin/RakSAMPServer.exe</OutputFile>
+      <OutputFile>../bin/RakOMPServer.exe</OutputFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AssemblyDebug />
       <ProgramDatabaseFile />

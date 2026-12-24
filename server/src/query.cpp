@@ -17,9 +17,9 @@ struct stRules rules[] =
 {
 	{ "lagcomp", "Off" },
 	{ "mapname", "San Andreas" },
-	{ "version", "RakSAMP " RAKSAMP_VERSION },
+	{ "version", "RakOMP " RAKSAMP_VERSION },
 	{ "weather", "10" },
-	{ "weburl", "github.com/P3ti/RakSAMP" },
+	{ "weburl", "github.com/P3ti/RakOMP" },
 	{ "worldtime", "12:00" }
 };
 

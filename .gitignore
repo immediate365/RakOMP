@@ -26,3 +26,6 @@ Backup/
 # Keep the shipped client config, ignore local copies
 client/bin/*.exe
 server/bin/*.exe
+
+# VS resource editor cache
+*.aps

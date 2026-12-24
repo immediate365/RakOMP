@@ -10,13 +10,13 @@ TiXmlDocument xmlSettings;
 int LoadSettings()
 {
 	// load xml
-	if(!xmlSettings.LoadFile("RakSAMPClient.xml"))
+	if(!xmlSettings.LoadFile("RakOMPClient.xml"))
 	{
 		MessageBox(NULL, "Failed to load the config file", "Error", MB_ICONERROR);
 		ExitProcess(0);
 	}
 
-	TiXmlElement* rakSAMPElement = xmlSettings.FirstChildElement("RakSAMPClient");
+	TiXmlElement* rakSAMPElement = xmlSettings.FirstChildElement("RakOMPClient");
 	if(rakSAMPElement)
 	{
 		// get console

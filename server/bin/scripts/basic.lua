@@ -3,7 +3,7 @@ ICON_DISCONNECT = 201;
 
 function onScriptStart()
 	setGameModeText("Basic LUA script")
-	setWebURL("github.com/P3ti/RakSAMP")
+	setWebURL("github.com/immediate365/RakOMP")
 	setMapName("ugbase.eu")
 
 	addStaticVehicle(Infernus, 2033.4061, 990.7976, 10.3924, 0.0, 0, 0, 1, 5000)

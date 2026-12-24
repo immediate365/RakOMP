@@ -155,13 +155,13 @@ void InitGame(RPCParameters *rpcParams)
 	char szTitle[64];
 	if(settings.iConsole)
 	{
-		sprintf(szTitle, "%s (%d) - %.16s - RakSAMP %s", g_szNickName, g_myPlayerID, g_szHostName, RAKSAMP_VERSION);
+		sprintf(szTitle, "%s (%d) - %.16s - RakOMP %s", g_szNickName, g_myPlayerID, g_szHostName, RAKSAMP_VERSION);
 		SetConsoleTitle(szTitle);
 		Log("Connected to %.64s\n", g_szHostName);
 	}
 	else
 	{
-		sprintf(szTitle, "%s (%d) - RakSAMP %s", g_szNickName, g_myPlayerID, RAKSAMP_VERSION);
+		sprintf(szTitle, "%s (%d) - RakOMP %s", g_szNickName, g_myPlayerID, RAKSAMP_VERSION);
 		SetWindowText(hwnd, szTitle);
 		Log("Connected to %.64s", g_szHostName);
 	}
@@ -308,7 +308,7 @@ void ConnectionRejected(RPCParameters *rpcParams)
 
 	if(byteRejectReason==REJECT_REASON_BAD_VERSION)
 	{
-		Log("[RAKSAMP] Bad SA-MP version.");
+		Log("[RAKOMP] Bad SA-MP version.");
 	}
 	else if(byteRejectReason==REJECT_REASON_BAD_NICKNAME)
 	{
@@ -319,18 +319,18 @@ void ConnectionRejected(RPCParameters *rpcParams)
 		gen_random(randgen, 4);
 		sprintf(szNewNick, "%s_%s", g_szNickName, randgen);
 
-		Log("[RAKSAMP] Bad nickname. Changing name to %s", szNewNick);
+		Log("[RAKOMP] Bad nickname. Changing name to %s", szNewNick);
 
 		strcpy(g_szNickName, szNewNick);
 		resetPools(1, 0);
 	}
 	else if(byteRejectReason==REJECT_REASON_BAD_MOD)
 	{
-		Log("[RAKSAMP] Bad mod version.");
+		Log("[RAKOMP] Bad mod version.");
 	}
 	else if(byteRejectReason==REJECT_REASON_BAD_PLAYERID)
 	{
-		Log("[RAKSAMP] Bad player ID.");
+		Log("[RAKOMP] Bad player ID.");
 	}
 	else
 		Log("ConnectionRejected: unknown");

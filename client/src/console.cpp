@@ -80,7 +80,7 @@ void SetUpConsole()
 
 	std::ios::sync_with_stdio();
 
-	SetConsoleTitle("RakSAMP " RAKSAMP_VERSION);
+	SetConsoleTitle("RakOMP " RAKSAMP_VERSION);
 	CreateThread(NULL, 0, inputThread, NULL, 0, NULL);
 
 	SetConsoleCtrlHandler((PHANDLER_ROUTINE)CtrlHandler, TRUE);

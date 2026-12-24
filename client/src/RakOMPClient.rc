@@ -1,4 +1,4 @@
 #include <windows.h>
 #include "resource.h"
 
-IDI_MAIN ICON "RakSAMPClient.ico"
+IDI_MAIN ICON "RakOMPClient.ico"

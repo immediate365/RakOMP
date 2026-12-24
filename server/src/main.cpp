@@ -32,9 +32,9 @@ int main(int argc, char *argv[])
 	else
 		strcpy_s(szWorkingDirectory, 1, ".");
 
-	SetConsoleTitle("RakSAMP server");
+	SetConsoleTitle("RakOMP server");
 
-	if(!xmlSettings.LoadFile("RakSAMPServer.xml"))
+	if(!xmlSettings.LoadFile("RakOMPServer.xml"))
 	{
 		MessageBox(NULL, "Failed to load the config file", "ERROR ERROR ERROR ERROR", MB_ICONERROR);
 		ExitProcess(0);
@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
 
 	Log(" ");
 	Log("  * ============================== *");
-	Log("            RakSAMP server          ");
+	Log("            RakOMP server          ");
 	Log("                                    ");
 	Log("    Version: " RAKSAMP_VERSION "    ");
 	Log("    Authors: " AUTHOR "             ");
@@ -103,7 +103,7 @@ void Log ( char *fmt, ... )
 
 	if ( flLog == NULL )
 	{
-		flLog = fopen( "RakSAMPServer.log", "a" );
+		flLog = fopen( "RakOMPServer.log", "a" );
 		if ( flLog == NULL )
 			return;
 	}

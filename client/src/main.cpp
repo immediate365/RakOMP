@@ -72,7 +72,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	{
 		Log(" ");
 		Log("* ===================================================== *");
-		Log("  RakSAMP " RAKSAMP_VERSION " initialized on %02d/%02d/%02d %02d:%02d:%02d",
+		Log("  RakOMP " RAKSAMP_VERSION " initialized on %02d/%02d/%02d %02d:%02d:%02d",
 			time.wDay, time.wMonth, time.wYear, time.wHour, time.wMinute, time.wSecond);
 		Log("  Authors: " AUTHOR "");
 		Log("* ===================================================== *");
@@ -283,7 +283,7 @@ void Log(char *fmt, ...)
 {
 	if(flLog == NULL)
 	{
-		flLog = fopen("RakSAMPClient.log", "a");
+		flLog = fopen("RakOMPClient.log", "a");
 
 		if(flLog == NULL)
 			return;

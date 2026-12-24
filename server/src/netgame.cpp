@@ -304,7 +304,7 @@ void UpdateNetwork()
 		else
 			packetIdentifier = ( unsigned char ) pkt->data[ 0 ];
 
-		//Log("[RAKSAMP] Packet received. PacketID: %d, PlayerID: %d.", pkt->data[0], pkt->playerId);
+		//Log("[RAKOMP] Packet received. PacketID: %d, PlayerID: %d.", pkt->data[0], pkt->playerId);
 
 		PLAYERID playerID = pkt->playerIndex;
 		switch(packetIdentifier)

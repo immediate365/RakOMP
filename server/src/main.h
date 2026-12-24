@@ -7,7 +7,7 @@
 #include <time.h>
 #include "../../common/common.h"
 
-#define BAN_FILENAME "RakSAMPServer.ban"
+#define BAN_FILENAME "RakOMPServer.ban"
 
 #include "PacketEnumerations.h"
 #include "RakNetworkFactory.h"

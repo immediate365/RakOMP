@@ -14,16 +14,19 @@ handshake, auth, and sync are unchanged from RakSAMP. The differences RakOMP
 adds are:
 
 * **List-dialog styles 4 (`DIALOG_STYLE_TABLIST`) and 5
-  (`DIALOG_STYLE_TABLIST_HEADERS`)** — open.mp introduced these; stock RakSAMP
-  only handled styles 0–3, so tablist dialogs rendered blank and could not be
-  answered. RakOMP renders them as a list (skipping the header row for style 5)
-  and replies with the real selected `listitem` index instead of a hard-coded 0.
+  (`DIALOG_STYLE_TABLIST_HEADERS`)** — these styles are part of SA-MP 0.3.7, but
+  stock RakSAMP only ever implemented styles 0–3, so tablist dialogs rendered
+  blank and could not be answered. open.mp servers use them heavily, so RakOMP
+  now renders them as a list (skipping the header row for style 5) and replies
+  with the real selected `listitem` index instead of a hard-coded 0.
 * **Modern VS2022 build** (`v143` toolset) with 1-byte struct packing
   (`/Zp1` + `WINDOWS_IGNORE_PACKING_MISMATCH`) applied to both Debug and Release,
   so recompiled RakNet wire structs stay byte-aligned and the handshake is
   accepted.
 
-Build: open `RakSAMP_2008.sln` in Visual Studio 2022 and build **Release**.
+Build: open `RakOMP.sln` in Visual Studio 2022 and build **Release**.
+The client builds to `client/bin/RakOMPClient.exe` (reads `RakOMPClient.xml`
+from its own folder); the server builds to `server/bin/RakOMPServer.exe`.
 
 > Note: this is a clean fork containing only the open.mp-essential changes.
 > Unrelated experiments (ping amplification, GUI launchers, UI rework) live in

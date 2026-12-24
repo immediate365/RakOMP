@@ -543,49 +543,49 @@ void UpdateNetwork(RakClientInterface *pRakClient)
 		else
 			packetIdentifier = ( unsigned char ) pkt->data[ 0 ];
 
-		//Log("[RAKSAMP] Packet received. PacketID: %d.", pkt->data[0]);
+		//Log("[RAKOMP] Packet received. PacketID: %d.", pkt->data[0]);
 
 		switch(packetIdentifier)
 		{
 			case ID_DISCONNECTION_NOTIFICATION:
 				if (pRakClient == ::pRakClient)
 				{
-					Log("[RAKSAMP] Connection was closed by the server. Reconnecting in %d seconds.", iReconnectTime / 1000);
+					Log("[RAKOMP] Connection was closed by the server. Reconnecting in %d seconds.", iReconnectTime / 1000);
 					resetPools(1, iReconnectTime);
 				}
 				break;
 			case ID_CONNECTION_BANNED:
 				if (pRakClient == ::pRakClient)
 				{
-					Log("[RAKSAMP] You are banned. Reconnecting in %d seconds.", iReconnectTime / 1000);
+					Log("[RAKOMP] You are banned. Reconnecting in %d seconds.", iReconnectTime / 1000);
 					resetPools(1, iReconnectTime);
 				}
 				break;			
 			case ID_CONNECTION_ATTEMPT_FAILED:
 				if (pRakClient == ::pRakClient)
 				{
-					Log("[RAKSAMP] Connection attempt failed. Reconnecting in %d seconds.", iReconnectTime / 1000);
+					Log("[RAKOMP] Connection attempt failed. Reconnecting in %d seconds.", iReconnectTime / 1000);
 					resetPools(1, iReconnectTime);
 				}
 				break;
 			case ID_NO_FREE_INCOMING_CONNECTIONS:
 				if (pRakClient == ::pRakClient)
 				{
-					Log("[RAKSAMP] The server is full. Reconnecting in %d seconds.", iReconnectTime / 1000);
+					Log("[RAKOMP] The server is full. Reconnecting in %d seconds.", iReconnectTime / 1000);
 					resetPools(1, iReconnectTime);
 				}
 				break;
 			case ID_INVALID_PASSWORD:
 				if (pRakClient == ::pRakClient)
 				{
-					Log("[RAKSAMP] Invalid password. Reconnecting in %d seconds.", iReconnectTime / 1000);
+					Log("[RAKOMP] Invalid password. Reconnecting in %d seconds.", iReconnectTime / 1000);
 					resetPools(1, iReconnectTime);
 				}
 				break;
 			case ID_CONNECTION_LOST:
 				if (pRakClient == ::pRakClient)
 				{
-					Log("[RAKSAMP] The connection was lost. Reconnecting in %d seconds.", iReconnectTime / 1000);
+					Log("[RAKOMP] The connection was lost. Reconnecting in %d seconds.", iReconnectTime / 1000);
 					resetPools(1, iReconnectTime);
 				}
 				break;

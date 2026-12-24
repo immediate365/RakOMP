@@ -405,6 +405,6 @@
     <ClInclude Include="xmlsets.h" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="RakSAMPClient.rc" />
+    <ResourceCompile Include="RakOMPClient.rc" />
   </ItemGroup>
 </Project>

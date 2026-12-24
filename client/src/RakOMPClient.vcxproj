@@ -12,9 +12,9 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
-    <ProjectName>RakSAMPClient</ProjectName>
+    <ProjectName>RakOMPClient</ProjectName>
     <ProjectGuid>{450EB8E3-A369-464E-9718-030CD34A2C26}</ProjectGuid>
-    <RootNamespace>RakSAMPClient</RootNamespace>
+    <RootNamespace>RakOMPClient</RootNamespace>
     <Keyword>ManagedCProj</Keyword>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -78,7 +78,7 @@
     </ProjectReference>
     <Link>
       <AdditionalDependencies>ws2_32.lib;comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <OutputFile>./../bin/RakSAMPClient.exe</OutputFile>
+      <OutputFile>./../bin/RakOMPClient.exe</OutputFile>
       <AdditionalLibraryDirectories>sqlite3/;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
       <GenerateDebugInformation>false</GenerateDebugInformation>
@@ -113,7 +113,7 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies>ws2_32.lib;comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <OutputFile>./../bin/RakSAMPClient.exe</OutputFile>
+      <OutputFile>./../bin/RakOMPClient.exe</OutputFile>
       <AdditionalLibraryDirectories>sqlite3/;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AssemblyDebug />
@@ -280,7 +280,7 @@
     <ClInclude Include="xmlsets.h" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="RakSAMPClient.rc" />
+    <ResourceCompile Include="RakOMPClient.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
