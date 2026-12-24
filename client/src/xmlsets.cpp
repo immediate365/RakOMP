@@ -15,17 +15,14 @@ static bool FileExists(const char *szFile)
 	return GetFileAttributesA(szFile) != INVALID_FILE_ATTRIBUTES;
 }
 
-static void ConfigError(const char *szMessage)
-{
-	MessageBoxA(NULL, szMessage, "RakOMP config error", MB_ICONERROR);
-	ExitProcess(0);
-}
-
 // Legacy XML config
-static void LoadXmlSettings(const char *szFile)
+static bool LoadXmlSettings(const char *szFile, std::string &error)
 {
 	if(!xmlSettings.LoadFile(szFile))
-		ConfigError((std::string("Failed to load ") + szFile).c_str());
+	{
+		error = std::string("Failed to load ") + szFile;
+		return false;
+	}
 
 	TiXmlElement* rakSAMPElement = xmlSettings.FirstChildElement("RakOMPClient");
 	if(!rakSAMPElement)
@@ -220,77 +217,142 @@ static void LoadXmlSettings(const char *szFile)
 	}
 
 	xmlSettings.Clear();
+	return true;
 }
 
-int LoadSettings()
+static bool LoadConfigFile(std::string &error)
 {
 	// TOML is preferred; the XML names are fallbacks for existing configs.
 	if(FileExists("RakOMPClient.toml"))
 	{
 		g_szConfigFile = "RakOMPClient.toml";
+		if(LoadTomlSettings(g_szConfigFile, error))
+			return true;
 
-		std::string error;
-		if(!LoadTomlSettings(g_szConfigFile, error))
-			ConfigError((std::string(g_szConfigFile) + " has a problem:\n\n" + error).c_str());
+		error = std::string(g_szConfigFile) + " has a problem:\n" + error;
+		return false;
 	}
-	else if(FileExists("RakOMPClient.xml") || FileExists("RakSAMPClient.xml"))
+
+	if(FileExists("RakOMPClient.xml") || FileExists("RakSAMPClient.xml"))
 	{
 		g_szConfigFile = FileExists("RakOMPClient.xml") ? "RakOMPClient.xml" : "RakSAMPClient.xml";
-		LoadXmlSettings(g_szConfigFile);
-	}
-	else
-		ConfigError("No config file found. Put RakOMPClient.toml next to RakOMPClient.exe.");
-
-	PCHAR szCmdLine = GetCommandLineA();
-	CHAR szPort[20];
-
-	while(*szCmdLine)
-	{
-		if(*szCmdLine == '-' || *szCmdLine == '/')
-		{
-			szCmdLine++;
-			switch(*szCmdLine)
-			{
-				case 'h':
-					szCmdLine++;
-					SetStringFromCommandLine(szCmdLine, settings.server.szAddr);
-					break;
-				case 'p':
-					szCmdLine++;
-					SetStringFromCommandLine(szCmdLine, szPort); settings.server.iPort = atoi(szPort);
-					break;
-				case 'n':
-					szCmdLine++;
-					SetStringFromCommandLine(szCmdLine, settings.server.szNickname);
-					break;
-				case 'z':
-					szCmdLine++;
-					SetStringFromCommandLine(szCmdLine, settings.server.szPassword);
-					break;
-			}
-		}
-		szCmdLine++;
+		return LoadXmlSettings(g_szConfigFile, error);
 	}
 
-	return 1;
+	error = "No config file found. Put RakOMPClient.toml next to RakOMPClient.exe.";
+	return false;
 }
 
-int UnLoadSettings()
+// Overrides from the command line: -h <host> -p <port> -n <nickname> -z <password>
+bool ApplyCommandLine(int argc, char **argv, std::string &error)
 {
-	memset(&settings, 0, sizeof(settings));
+	for(int i = 1; i < argc; i++)
+	{
+		if(argv[i][0] != '-' && argv[i][0] != '/')
+			continue;
+
+		char *szTarget;
+		size_t size;
+		char szPort[6];
+		char cOption = argv[i][1];
+		switch(cOption)
+		{
+			case 'h': szTarget = settings.server.szAddr; size = sizeof(settings.server.szAddr); break;
+			case 'p': szTarget = szPort; size = sizeof(szPort); break;
+			case 'n': szTarget = settings.server.szNickname; size = sizeof(settings.server.szNickname); break;
+			case 'z': szTarget = settings.server.szPassword; size = sizeof(settings.server.szPassword); break;
+			default: continue;
+		}
+
+		// The value may be attached (-p7777) or the next argument (-p 7777).
+		const char *szValue = &argv[i][2];
+		if(!*szValue)
+		{
+			if(i + 1 >= argc)
+			{
+				error = std::string("Command line option -") + cOption + " needs a value.";
+				return false;
+			}
+			szValue = argv[++i];
+		}
+
+		if(strlen(szValue) >= size)
+		{
+			error = std::string("Command line option -") + cOption + " is too long.";
+			return false;
+		}
+		strcpy(szTarget, szValue);
+
+		if(cOption == 'p')
+		{
+			settings.server.iPort = atoi(szPort);
+			if(settings.server.iPort < 1 || settings.server.iPort > 65535)
+			{
+				error = "Command line option -p must be a port from 1 to 65535.";
+				return false;
+			}
+		}
+	}
+
+	return true;
+}
+
+int LoadSettings()
+{
+	std::string error;
+	if(!LoadConfigFile(error) || !ApplyCommandLine(__argc, __argv, error))
+	{
+		MessageBoxA(NULL, error.c_str(), "RakOMP config error", MB_ICONERROR);
+		ExitProcess(0);
+	}
 
 	return 1;
 }
 
 int ReloadSettings()
 {
-	if(UnLoadSettings() && LoadSettings())
+	// Too big for the stack
+	static struct stSettings old;
+	old = settings;
+	int iOldRates[4] = { iNetModeNormalOnfootSendRate, iNetModeNormalIncarSendRate, iNetModeFiringSendRate, iNetModeSendMultiplier };
+
+	std::string error;
+	memset(&settings, 0, sizeof(settings));
+	if(!LoadConfigFile(error) || !ApplyCommandLine(__argc, __argv, error))
 	{
-		Log("Settings reloaded from %s", g_szConfigFile);
-		return 1;
+		settings = old;
+		iNetModeNormalOnfootSendRate = iOldRates[0];
+		iNetModeNormalIncarSendRate = iOldRates[1];
+		iNetModeFiringSendRate = iOldRates[2];
+		iNetModeSendMultiplier = iOldRates[3];
+
+		Log("Settings not reloaded, keeping the current ones.");
+		size_t start = 0;
+		while(start < error.size())
+		{
+			size_t end = error.find('\n', start);
+			if(end == std::string::npos)
+				end = error.size();
+			if(end > start)
+				Log("  %s", error.substr(start, end - start).c_str());
+			start = end + 1;
+		}
+		return 0;
 	}
 
-	Log("Failed to reload settings");
+	// Keep the state of the current session
+	settings.RCONSocket = old.RCONSocket;
+	settings.RCONserver = old.RCONserver;
+	settings.RCONclient = old.RCONclient;
+	settings.iRCONLoggedIn = old.iRCONLoggedIn;
+	memcpy(settings.szRCONPass, old.szRCONPass, sizeof(settings.szRCONPass));
+	settings.uiChallange = old.uiChallange;
+	settings.fPlayerHealth = old.fPlayerHealth;
+	settings.fPlayerArmour = old.fPlayerArmour;
+	memcpy(settings.fCurrentPosition, old.fCurrentPosition, sizeof(settings.fCurrentPosition));
+	settings.bCurrentWeapon = old.bCurrentWeapon;
+	settings.CurrentCheckpoint = old.CurrentCheckpoint;
 
-	return 0;
+	Log("Settings reloaded from %s", g_szConfigFile);
+	return 1;
 }

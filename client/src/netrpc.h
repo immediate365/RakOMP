@@ -42,7 +42,6 @@ struct stGTAMenu
 
 struct stSAMPDialog
 {
-	int iIsActive;
 	BYTE bDialogStyle;
 	WORD wDialogID;
 	BYTE bTitleLength;
@@ -51,7 +50,7 @@ struct stSAMPDialog
 	char szButton1[257];
 	BYTE bButton2Len;
 	char szButton2[257];
-	char szInfo[257];
+	char szInfo[4096 + 1];
 };
 extern struct stSAMPDialog sampDialog;
 

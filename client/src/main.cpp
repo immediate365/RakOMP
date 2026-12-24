@@ -114,7 +114,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 		processPulsator();
 		processBulletFlood();
 
-		if (!iConnectionRequested)
+		if (!iConnectionRequested && IsReconnectDue())
 		{
 			if(!iGettingNewName)
 				sampConnect(settings.server.szAddr, settings.server.iPort, settings.server.szNickname, settings.server.szPassword, pRakClient);
@@ -304,22 +304,19 @@ void Log(char *fmt, ...)
 
 	va_list args;
 	va_start(args, fmt);
-	vsprintf_s(buffer, 512, fmt, args);
+	_vsnprintf_s(buffer, 512, _TRUNCATE, fmt, args);
 	va_end(args);
 
-	fprintf(flLog, buffer);
+	fputs(buffer, flLog);
 
 	if(settings.iConsole)
 	{
-		printf(buffer);
+		fputs(buffer, stdout);
 	}
 	else
 	{
-		LPTSTR tbuf = new TCHAR[512];
-		wsprintf(tbuf, buffer);
-
 		int lbCount = SendMessage(loghwnd, LB_GETCOUNT, 0, 0);
-		WPARAM idx = SendMessage(loghwnd, LB_ADDSTRING, 0, (LPARAM)tbuf);
+		WPARAM idx = SendMessage(loghwnd, LB_ADDSTRING, 0, (LPARAM)buffer);
 
 		SendMessage(loghwnd, LB_SETCURSEL, lbCount - 1, 0);
 		SendMessage(loghwnd, LB_SETTOPINDEX, idx, 0);

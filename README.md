@@ -34,6 +34,9 @@ file doesn't exist, it falls back to an existing `RakOMPClient.xml` or
 `RakSAMPClient.xml`. When both formats are present, only the TOML file is used.
 The server still uses `RakOMPServer.xml`.
 
+Command line options override the config: `-h <host>`, `-p <port>`,
+`-n <nickname>` and `-z <password>`.
+
 TOML parsing uses [toml++](https://github.com/marzer/tomlplusplus) (MIT, see
 `tomlplusplus/LICENSE`).
 
