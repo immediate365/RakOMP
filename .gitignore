@@ -1,0 +1,28 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.VC.db
+UpgradeLog*.htm
+Backup/
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.obj
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.idb
+*.res
+*.recipe
+*.tlog
+*.lastbuildstate
+*.log
+
+# Keep the shipped client config, ignore local copies
+client/bin/*.exe
+server/bin/*.exe
