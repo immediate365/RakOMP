@@ -1,0 +1,107 @@
+# RakOMP client config. Type !reload in the client to apply changes.
+# Any setting you leave out uses its default. See README.md for the list of commands.
+
+# 0 = RCON mode
+# 1 = Bare mode (doesn't spawn)
+# 2 = Still mode (stays still at spawn position)
+# 3 = Normal mode (stays still at a position)
+# 4 = Follows a player
+# 5 = Follows a player with a vehicle
+runmode = 3
+
+console = false             # true = console window, false = GUI window
+select_classid = 0
+manual_spawn = true
+print_timestamps = false
+client_version = "0.3.7"
+
+[server]
+address = "127.0.0.1:7777"
+nickname = "root"           # up to 19 characters
+password = ""
+
+[follow]                    # used by runmodes 4 and 5
+player = "P3ti"
+vehicle_id = 295
+offset = [3.0, 0.0, 0.0]    # X, Y, Z
+
+[fps]                       # simulated FPS
+update_stats = true
+min = 20
+max = 90
+
+[colors]                    # red, green, blue (0-255)
+chat = [0, 0, 130]
+client_message = [0, 130, 0]
+checkpoint_alert = [170, 0, 0]
+
+[intervals]                 # milliseconds
+spam = 150
+fakekill = 35
+lag = 20
+joinflood = 50
+chatflood = 20
+classflood = 30
+bulletflood = 25
+
+[log]
+objects = false
+pickups = false
+textlabels = false
+textdraws = false
+
+[sendrates]
+force = false
+onfoot = 40
+incar = 40
+firing = 40
+multiplier = 1
+
+# Your default position in normal mode. Unless 'force' is true, the server can
+# move you with SetPlayerPos, SetPlayerFacingAngle or SetSpawnInfo.
+[normal_pos]
+position = [325.35, 2512.09, 16.56]
+rotation = 0.0
+force = false
+
+# Commands to run once connected to a server.
+[autorun]
+enabled = false
+commands = [
+    # "!selveh 4",
+]
+
+# Finds text in the chatbox, highlights it and optionally says something.
+[find]
+enabled = true
+
+# [[find.rules]]
+# text = "PM from"
+# say = ""
+# bk_color = [255, 255, 255]
+# text_color = [255, 0, 0]
+
+# Custom locations for the !teleport command (limit: 200).
+[[teleport]]
+name = "Grove Street"
+position = [2536.08, -1632.98, 13.79]
+
+[[teleport]]
+name = "4D casino"
+position = [1992.93, 1047.31, 10.82]
+
+[[teleport]]
+name = "LS Hospital"
+position = [2033.00, -1416.02, 16.99]
+
+[[teleport]]
+name = "SF Hospital"
+position = [-2653.11, 634.78, 14.45]
+
+[[teleport]]
+name = "LV Hospital"
+position = [1580.22, 1768.93, 10.82]
+
+[[teleport]]
+name = "SF Export"
+position = [-1550.73, 99.29, 17.33]

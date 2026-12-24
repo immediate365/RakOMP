@@ -3,20 +3,33 @@
 */
 
 #include "main.h"
+#include "tomlsets.h"
 
 struct stSettings settings;
 TiXmlDocument xmlSettings;
 
-int LoadSettings()
+const char *g_szConfigFile = "";
+
+static bool FileExists(const char *szFile)
 {
-	// load xml
-	if(!xmlSettings.LoadFile("RakOMPClient.xml"))
-	{
-		MessageBox(NULL, "Failed to load the config file", "Error", MB_ICONERROR);
-		ExitProcess(0);
-	}
+	return GetFileAttributesA(szFile) != INVALID_FILE_ATTRIBUTES;
+}
+
+static void ConfigError(const char *szMessage)
+{
+	MessageBoxA(NULL, szMessage, "RakOMP config error", MB_ICONERROR);
+	ExitProcess(0);
+}
+
+// Legacy XML config
+static void LoadXmlSettings(const char *szFile)
+{
+	if(!xmlSettings.LoadFile(szFile))
+		ConfigError((std::string("Failed to load ") + szFile).c_str());
 
 	TiXmlElement* rakSAMPElement = xmlSettings.FirstChildElement("RakOMPClient");
+	if(!rakSAMPElement)
+		rakSAMPElement = xmlSettings.FirstChildElement("RakSAMPClient");
 	if(rakSAMPElement)
 	{
 		// get console
@@ -207,6 +220,26 @@ int LoadSettings()
 	}
 
 	xmlSettings.Clear();
+}
+
+int LoadSettings()
+{
+	// TOML is preferred; the XML names are fallbacks for existing configs.
+	if(FileExists("RakOMPClient.toml"))
+	{
+		g_szConfigFile = "RakOMPClient.toml";
+
+		std::string error;
+		if(!LoadTomlSettings(g_szConfigFile, error))
+			ConfigError((std::string(g_szConfigFile) + " has a problem:\n\n" + error).c_str());
+	}
+	else if(FileExists("RakOMPClient.xml") || FileExists("RakSAMPClient.xml"))
+	{
+		g_szConfigFile = FileExists("RakOMPClient.xml") ? "RakOMPClient.xml" : "RakSAMPClient.xml";
+		LoadXmlSettings(g_szConfigFile);
+	}
+	else
+		ConfigError("No config file found. Put RakOMPClient.toml next to RakOMPClient.exe.");
 
 	PCHAR szCmdLine = GetCommandLineA();
 	CHAR szPort[20];
@@ -253,7 +286,7 @@ int ReloadSettings()
 {
 	if(UnLoadSettings() && LoadSettings())
 	{
-		Log("Settings reloaded");
+		Log("Settings reloaded from %s", g_szConfigFile);
 		return 1;
 	}
 

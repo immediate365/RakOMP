@@ -79,6 +79,8 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 		Log(" ");
 	}
 
+	Log("Loaded settings from %s", g_szConfigFile);
+
 	char szInfo[400];
 	char szLastInfo[400];
 	

@@ -25,8 +25,17 @@ adds are:
   accepted.
 
 Build: open `RakOMP.sln` in Visual Studio 2022 and build **Release**.
-The client builds to `client/bin/RakOMPClient.exe` (reads `RakOMPClient.xml`
-from its own folder); the server builds to `server/bin/RakOMPServer.exe`.
+The client builds to `client/bin/RakOMPClient.exe`; the server builds to
+`server/bin/RakOMPServer.exe`.
+
+### Client config
+The client reads `RakOMPClient.toml` from the folder it is started in. If that
+file doesn't exist, it falls back to an existing `RakOMPClient.xml` or
+`RakSAMPClient.xml`. When both formats are present, only the TOML file is used.
+The server still uses `RakOMPServer.xml`.
+
+TOML parsing uses [toml++](https://github.com/marzer/tomlplusplus) (MIT, see
+`tomlplusplus/LICENSE`).
 
 > Note: this is a clean fork containing only the open.mp-essential changes.
 > Unrelated experiments (ping amplification, GUI launchers, UI rework) live in

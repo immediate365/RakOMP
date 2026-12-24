@@ -145,6 +145,7 @@
     <ClCompile Include="netgame.cpp" />
     <ClCompile Include="netrpc.cpp" />
     <ClCompile Include="rcon.cpp" />
+    <ClCompile Include="tomlsets.cpp" />
     <ClCompile Include="window.cpp" />
     <ClCompile Include="xmlsets.cpp" />
   </ItemGroup>
@@ -402,6 +403,7 @@
     <ClInclude Include="rcon.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="window.h" />
+    <ClInclude Include="tomlsets.h" />
     <ClInclude Include="xmlsets.h" />
   </ItemGroup>
   <ItemGroup>
