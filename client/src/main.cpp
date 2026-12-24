@@ -315,8 +315,12 @@ void Log(char *fmt, ...)
 	}
 	else
 	{
+		// The list keeps this pointer and reads it on every redraw. WM_DELETEITEM frees it.
+		char *szLine = new char[strlen(buffer) + 1];
+		strcpy(szLine, buffer);
+
 		int lbCount = SendMessage(loghwnd, LB_GETCOUNT, 0, 0);
-		WPARAM idx = SendMessage(loghwnd, LB_ADDSTRING, 0, (LPARAM)buffer);
+		WPARAM idx = SendMessage(loghwnd, LB_ADDSTRING, 0, (LPARAM)szLine);
 
 		SendMessage(loghwnd, LB_SETCURSEL, lbCount - 1, 0);
 		SendMessage(loghwnd, LB_SETTOPINDEX, idx, 0);
